@@ -11,8 +11,6 @@ Projeto acadêmico desenvolvido para a atividade **APV | Publicação de Sites (
 - **Site publicado (GitHub Pages):** `https://dedean07.github.io/Aprender-Mais`
 - **Repositório:** `https://github.com/dedean07/Aprender-Mais`
 
-*(Substitua os campos entre `< >` pelos endereços reais após ativar o GitHub Pages.)*
-
 ---
 
 ## Sobre a Demanda
