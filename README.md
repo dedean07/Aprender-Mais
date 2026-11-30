@@ -8,8 +8,8 @@ Projeto acadêmico desenvolvido para a atividade **APV | Publicação de Sites (
 
 ## Acesso ao Projeto
 
-- **Site publicado (GitHub Pages):** `https://<seu-usuario>.github.io/<nome-do-repositorio>/`
-- **Repositório:** `https://github.com/<seu-usuario>/<nome-do-repositorio>`
+- **Site publicado (GitHub Pages):** `https://dedean07.github.io/Aprender-Mais`
+- **Repositório:** `https://github.com/dedean07/Aprender-Mais`
 
 *(Substitua os campos entre `< >` pelos endereços reais após ativar o GitHub Pages.)*
 
