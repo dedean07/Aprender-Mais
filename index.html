@@ -4,160 +4,222 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Aprender Mais: aulas particulares de Matemática e Física com a professora Marina Costa para estudantes do Ensino Fundamental II e Ensino Médio.">
-    <title>Aprender Mais | Aulas Particulares de Matemática e Física</title>
+    <title>Aprender Mais — Aulas Particulares de Matemática e Física</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-    <!-- Cabeçalho e Navegação -->
+    <!-- Cabeçalho -->
     <header class="site-header" id="topo">
         <div class="container header-inner">
-            <a href="#topo" class="brand" aria-label="Aprender Mais - Página inicial">
-                <span class="brand-mark" aria-hidden="true">AM</span>
-                <span class="brand-text">
-                    <strong>Aprender Mais</strong>
-                    <small>Aulas Particulares</small>
+            <a href="#topo" class="brand" aria-label="Aprender Mais - Voltar ao início">
+                <span class="brand-monogram" aria-hidden="true">AM</span>
+                <span class="brand-meta">
+                    <strong class="brand-name">Aprender Mais</strong>
+                    <span class="brand-sub">Prof. Marina Costa</span>
                 </span>
             </a>
 
             <button
+                type="button"
                 class="menu-toggle"
                 id="menuToggle"
-                type="button"
                 aria-label="Abrir menu de navegação"
                 aria-expanded="false"
                 aria-controls="mainNav"
             >
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
             </button>
 
             <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
                 <ul class="nav-list">
-                    <li><a href="#atendimento" class="nav-link">Disciplinas e Público</a></li>
+                    <li><a href="#atendimento" class="nav-link">Disciplinas</a></li>
                     <li><a href="#modalidades" class="nav-link">Modalidades</a></li>
-                    <li><a href="#disponibilidade" class="nav-link">Disponibilidade</a></li>
+                    <li><a href="#disponibilidade" class="nav-link">Horários</a></li>
                     <li><a href="#duvidas" class="nav-link">Dúvidas</a></li>
-                    <li><a href="#solicitar" class="nav-link nav-cta">Solicitar Aula</a></li>
+                    <li><a href="#solicitar" class="nav-link nav-cta">Solicitar aula</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Hero -->
+        <!-- Abertura Editorial com Malha Quadriculada -->
         <section class="hero">
             <div class="container hero-grid">
-                <div class="hero-content reveal">
-                    <span class="eyebrow">Professora Marina Costa</span>
-                    <h1>Acompanhamento claro e acolhedor em Matemática e Física</h1>
+                <div class="hero-copy reveal">
+                    <p class="kicker">Aulas Particulares · Matemática &amp; Física</p>
+                    <h1>
+                        Estudar exatas com <em>clareza</em>, ritmo próprio e acolhimento.
+                    </h1>
                     <p class="hero-lead">
-                        Aulas particulares individuais para estudantes do <strong>Ensino Fundamental II</strong> e do <strong>Ensino Médio</strong>. Explicações passo a passo, respeito ao ritmo de aprendizagem e foco na autonomia nos estudos.
+                        Acompanhamento escolar individual conduzido pela <strong>professora Marina Costa</strong>, voltado para estudantes do <strong>Ensino Fundamental II</strong> e do <strong>Ensino Médio</strong>. Explicações passo a passo para transformar dúvidas acumuladas em autonomia real nos estudos.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#verificador" class="btn btn-primary">Verificar se atende meu perfil</a>
-                        <a href="#modalidades" class="btn btn-outline">Comparar modalidades</a>
+                        <a href="#verificador" class="btn btn-primary">
+                            <span>Conferir se atende ao perfil</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#modalidades" class="btn btn-ghost">Comparar formatos e valores</a>
                     </div>
 
-                    <div class="hero-highlights" aria-label="Resumo rápido">
-                        <div class="highlight-item">
-                            <strong>Online</strong>
-                            <span>R$ 50/h</span>
+                    <dl class="hero-specs">
+                        <div class="spec-item">
+                            <dt>Online</dt>
+                            <dd>R$ 50/h</dd>
                         </div>
-                        <div class="highlight-divider" aria-hidden="true"></div>
-                        <div class="highlight-item">
-                            <strong>Presencial</strong>
-                            <span>R$ 65/h</span>
+                        <div class="spec-item">
+                            <dt>Presencial</dt>
+                            <dd>R$ 65/h</dd>
                         </div>
-                        <div class="highlight-divider" aria-hidden="true"></div>
-                        <div class="highlight-item">
-                            <strong>Horários</strong>
-                            <span>Seg a Sex, 14h–20h</span>
+                        <div class="spec-item">
+                            <dt>Disponibilidade</dt>
+                            <dd>Seg–Sex · 14h às 20h</dd>
                         </div>
-                    </div>
+                    </dl>
                 </div>
 
-                <div class="hero-visual reveal">
-                    <div class="visual-card">
-                        <!-- Ilustração editorial leve em SVG (substituível por foto local em ./img/...) -->
-                        <img
-                            class="hero-illustration"
-                            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 340' fill='none'%3E%3Crect width='480' height='340' rx='18' fill='%23F1F5F9'/%3E%3Ccircle cx='395' cy='72' r='54' fill='%23FEF3C7'/%3E%3Ccircle cx='88' cy='276' r='44' fill='%23DBEAFE'/%3E%3Crect x='54' y='52' width='256' height='196' rx='14' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2'/%3E%3Crect x='76' y='78' width='128' height='12' rx='6' fill='%231E3A5F'/%3E%3Crect x='76' y='102' width='196' height='8' rx='4' fill='%2394A3B8'/%3E%3Crect x='76' y='120' width='170' height='8' rx='4' fill='%23CBD5E1'/%3E%3Cpath d='M78 214 L126 164 L168 188 L226 142 L280 162' stroke='%23D97706' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='126' cy='164' r='5' fill='%23D97706'/%3E%3Ccircle cx='168' cy='188' r='5' fill='%23D97706'/%3E%3Ccircle cx='226' cy='142' r='5' fill='%23D97706'/%3E%3Crect x='254' y='152' width='174' height='136' rx='14' fill='%231E3A5F'/%3E%3Ctext x='276' y='194' fill='%23FDE68A' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EF = m · a%3C/text%3E%3Ctext x='276' y='230' fill='%23FFFFFF' font-family='Georgia, serif' font-size='19'%3Ef(x) = ax + b%3C/text%3E%3Crect x='276' y='250' width='112' height='10' rx='5' fill='%2364748B'/%3E%3C/svg%3E"
-                            alt="Ilustração representando gráficos de matemática e fórmulas de física utilizados nas aulas particulares"
-                            width="480"
-                            height="340"
-                        >
-                        <div class="visual-caption">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            <div>
-                                <strong>Atendimento individualizado</strong>
-                                <p>Disponibilidade sujeita à confirmação por contato prévio.</p>
-                            </div>
+                <!-- Ficha de Estudo / Ilustração Técnica -->
+                <aside class="hero-card reveal" aria-label="Resumo do atendimento">
+                    <div class="notebook-sheet">
+                        <div class="sheet-header">
+                            <span class="mono-label">CADERNO DE REFERÊNCIA</span>
+                            <span class="sheet-badge">Atendimento Individual</span>
                         </div>
+
+                        <figure class="sheet-figure">
+                            <img
+                                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 280' fill='none'%3E%3Crect width='460' height='280' fill='%231C3B2F'/%3E%3Cg stroke='%232B5243' stroke-width='1'%3E%3Cpath d='M0 40H460M0 80H460M0 120H460M0 160H460M0 200H460M0 240H460'/%3E%3Cpath d='M46 0V280M92 0V280M138 0V280M184 0V280M230 0V280M276 0V280M322 0V280M368 0V280M414 0V280'/%3E%3C/g%3E%3Cpath d='M48 228H412M68 242V38' stroke='%23E8E1D3' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M68 214C118 206 154 156 196 116C236 78 274 72 318 112C352 142 378 140 406 86' stroke='%23E38B6B' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='196' cy='116' r='5' fill='%23F6F3EC' stroke='%23B85233' stroke-width='2.5'/%3E%3Ccircle cx='318' cy='112' r='5' fill='%23F6F3EC' stroke='%23B85233' stroke-width='2.5'/%3E%3Cline x1='196' y1='116' x2='196' y2='228' stroke='%23A3B8AE' stroke-width='1.2' stroke-dasharray='4 4'/%3E%3Cline x1='68' y1='116' x2='196' y2='116' stroke='%23A3B8AE' stroke-width='1.2' stroke-dasharray='4 4'/%3E%3Ctext x='248' y='58' fill='%23F6F3EC' font-family='Georgia, serif' font-style='italic' font-size='18'%3Ef(x) = ax%C2%B2 + bx + c%3C/text%3E%3Ctext x='86' y='64' fill='%23D6C9B4' font-family='monospace' font-size='13'%3Ev = v0 + a%C2%B7t%3C/text%3E%3Ctext x='294' y='212' fill='%23A3B8AE' font-family='monospace' font-size='12'%3E%CE%94s = v%C2%B7%CE%94t%3C/text%3E%3C/svg%3E"
+                                alt="Diagrama estilizado em quadro-negro com gráfico de curva matemática e equações de física"
+                                width="460"
+                                height="280"
+                            >
+                        </figure>
+
+                        <ul class="sheet-lines">
+                            <li>
+                                <span class="line-key">Professora</span>
+                                <span class="line-val">Marina Costa</span>
+                            </li>
+                            <li>
+                                <span class="line-key">Disciplinas</span>
+                                <span class="line-val">Matemática e Física</span>
+                            </li>
+                            <li>
+                                <span class="line-key">Público</span>
+                                <span class="line-val">Fundamental II e Médio</span>
+                            </li>
+                            <li>
+                                <span class="line-key">Presencial</span>
+                                <span class="line-val">Espaço Aprender · Rua do Ipê, 45</span>
+                            </li>
+                        </ul>
+
+                        <p class="sheet-footnote">
+                            Disponibilidade sujeita à confirmação prévia por contato. Este site não realiza agendamentos automáticos.
+                        </p>
                     </div>
-                </div>
+                </aside>
             </div>
         </section>
 
-        <!-- Disciplinas, Público e Metodologia -->
+        <!-- 01 · Disciplinas e Público -->
         <section id="atendimento" class="section">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Quem posso atender</span>
-                    <h2>Disciplinas e público atendido</h2>
-                    <p>Conheça exatamente as matérias ensinadas e as etapas escolares cobertas pelo acompanhamento da professora Marina Costa.</p>
-                </div>
+                <header class="section-head reveal">
+                    <span class="section-index">01 / Atendimento</span>
+                    <div class="section-head-grid">
+                        <h2>Disciplinas ensinadas e etapas atendidas</h2>
+                        <p>
+                            Antes de entrar em contato, confira com clareza quais matérias fazem parte das aulas e para quais séries o acompanhamento é preparado.
+                        </p>
+                    </div>
+                </header>
 
-                <div class="cards-grid-3">
-                    <article class="info-card reveal">
-                        <div class="icon-box icon-blue" aria-hidden="true">∑</div>
+                <div class="ledger-grid-3">
+                    <article class="ledger-card reveal">
+                        <div class="card-top">
+                            <span class="card-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 19L9 13L13 16L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4 5V19H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="mono-tag">DISCIPLINA 01</span>
+                        </div>
                         <h3>Matemática</h3>
-                        <p>Reforço em álgebra, geometria, funções, porcentagem, frações, resolução de problemas e revisão para provas escolares.</p>
-                        <ul class="detail-list">
-                            <li>Consolidação de conteúdos de base</li>
-                            <li>Resolução guiada de listas de exercícios</li>
+                        <p>
+                            Apoio em conteúdos de base e aprofundamento: operações, frações, porcentagem, álgebra, funções, geometria e preparação para provas escolares.
+                        </p>
+                        <ul class="ruled-list">
+                            <li>Revisão de lacunas de anos anteriores</li>
+                            <li>Resolução orientada de listas de exercícios</li>
                         </ul>
                     </article>
 
-                    <article class="info-card reveal">
-                        <div class="icon-box icon-amber" aria-hidden="true">⚡</div>
+                    <article class="ledger-card reveal">
+                        <div class="card-top">
+                            <span class="card-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" stroke="currentColor" stroke-width="1.6"/>
+                                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)" stroke="currentColor" stroke-width="1.6"/>
+                                </svg>
+                            </span>
+                            <span class="mono-tag">DISCIPLINA 02</span>
+                        </div>
                         <h3>Física</h3>
-                        <p>Apoio em cinemática, dinâmica, energia, óptica, termologia e eletricidade, conectando teoria e prática sem decoreba.</p>
-                        <ul class="detail-list">
-                            <li>Interpretação de enunciados e gráficos</li>
-                            <li>Aplicação lógica de fórmulas e unidades</li>
+                        <p>
+                            Compreensão conceitual e prática de cinemática, dinâmica, trabalho e energia, óptica, termologia e eletricidade, sem depender apenas de memorização.
+                        </p>
+                        <ul class="ruled-list">
+                            <li>Leitura e interpretação de enunciados e gráficos</li>
+                            <li>Uso lógico de fórmulas e unidades de medida</li>
                         </ul>
                     </article>
 
-                    <article class="info-card reveal">
-                        <div class="icon-box icon-teal" aria-hidden="true">🎓</div>
-                        <h3>Público-Alvo</h3>
-                        <p>Acompanhamento estruturado especialmente para duas fases decisivas da formação básica:</p>
-                        <ul class="detail-list">
+                    <article class="ledger-card ledger-card-highlight reveal">
+                        <div class="card-top">
+                            <span class="card-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 6.5C4 5.67 4.67 5 5.5 5H11C12.66 5 14 6.34 14 8V19C14 17.9 13.1 17 12 17H5.5C4.67 17 4 16.33 4 15.5V6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                    <path d="M20 6.5C20 5.67 19.33 5 18.5 5H13C11.34 5 10 6.34 10 8V19C10 17.9 10.9 17 12 17H18.5C19.33 17 20 16.33 20 15.5V6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="mono-tag">PÚBLICO-ALVO</span>
+                        </div>
+                        <h3>Quem posso atender</h3>
+                        <p>
+                            Metodologia planejada exclusivamente para estudantes da segunda etapa do ensino fundamental e de todo o ensino médio:
+                        </p>
+                        <ul class="ruled-list">
                             <li><strong>Ensino Fundamental II</strong> (6º ao 9º ano)</li>
                             <li><strong>Ensino Médio</strong> (1ª à 3ª série)</li>
                         </ul>
                     </article>
                 </div>
 
-                <!-- Verificador Interativo -->
-                <div id="verificador" class="checker-box reveal">
-                    <div class="checker-intro">
-                        <span class="section-tag">Verificação rápida</span>
-                        <h3>A professora atende à necessidade do estudante?</h3>
-                        <p>Selecione a etapa escolar e a disciplina para confirmar imediatamente se o atendimento é indicado para o seu caso.</p>
+                <!-- Verificador Interativo de Compatibilidade -->
+                <div id="verificador" class="checker-panel reveal">
+                    <div class="checker-head">
+                        <span class="mono-label">VERIFICAÇÃO RÁPIDA</span>
+                        <h3>A professora Marina atende à necessidade do estudante?</h3>
+                        <p>Selecione a etapa escolar e a disciplina para confirmar imediatamente se há atendimento para o caso.</p>
                     </div>
 
                     <form class="checker-form" id="compatibilityForm" novalidate>
-                        <div class="form-group">
-                            <label for="checkNivel">Etapa escolar do estudante</label>
+                        <div class="field">
+                            <label for="checkNivel">Etapa escolar</label>
                             <select id="checkNivel" name="nivel" required>
                                 <option value="">Selecione a etapa...</option>
                                 <option value="fundamental1">Ensino Fundamental I (1º ao 5º ano)</option>
@@ -167,8 +229,8 @@
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="checkDisciplina">Disciplina principal</label>
+                        <div class="field">
+                            <label for="checkDisciplina">Disciplina desejada</label>
                             <select id="checkDisciplina" name="disciplina" required>
                                 <option value="">Selecione a disciplina...</option>
                                 <option value="matematica">Matemática</option>
@@ -178,7 +240,7 @@
                             </select>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Verificar atendimento</button>
+                        <button type="submit" class="btn btn-primary">Verificar perfil</button>
                     </form>
 
                     <div id="checkerResult" class="checker-result" role="status" aria-live="polite" hidden></div>
@@ -186,103 +248,132 @@
             </div>
         </section>
 
-        <!-- Modalidades e Diferenciação -->
-        <section id="modalidades" class="section section-alt">
+        <!-- 02 · Diferenciação de Modalidades -->
+        <section id="modalidades" class="section section-tinted">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Formatos e valores</span>
-                    <h2>Entenda a diferença entre as duas modalidades</h2>
-                    <p>As aulas são oferecidas em formato online ou presencial, com valores e dinâmicas distintos para se adaptar à rotina de cada família.</p>
-                </div>
+                <header class="section-head reveal">
+                    <span class="section-index">02 / Modalidades e Valores</span>
+                    <div class="section-head-grid">
+                        <h2>Duas formas de estudar, com dinâmica e valores bem definidos</h2>
+                        <p>
+                            Escolha entre a flexibilidade da aula online ao vivo ou o acompanhamento presencial no Espaço Aprender. Ambas oferecem atenção individualizada.
+                        </p>
+                    </div>
+                </header>
 
                 <div class="modalities-grid">
-                    <!-- Online -->
-                    <article class="modality-card reveal">
-                        <div class="modality-top">
-                            <span class="pill pill-online">Modalidade Online</span>
-                            <h3>Aula Remota ao Vivo</h3>
-                            <div class="price-tag">
-                                <span class="currency">R$</span>
-                                <span class="amount">50</span>
-                                <span class="unit">/ hora</span>
+                    <!-- Online (Papel Claro) -->
+                    <article class="modality-card modality-online reveal">
+                        <div>
+                            <div class="modality-meta">
+                                <span class="modality-pill">Modalidade Online</span>
+                                <span class="modality-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                        <rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                                        <path d="M2 19.5H22" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
                             </div>
-                            <p class="modality-desc">
-                                Indicada para famílias que buscam praticidade, economia de tempo e acompanhamento sem necessidade de deslocamento.
+
+                            <h3>Aula Remota ao Vivo</h3>
+
+                            <div class="price-display">
+                                <span class="price-currency">R$</span>
+                                <span class="price-value">50</span>
+                                <span class="price-unit">/ hora</span>
+                            </div>
+
+                            <p class="modality-summary">
+                                Pensada para famílias que valorizam praticidade na rotina semanal e acompanhamento de casa, sem tempo nem custo de deslocamento.
                             </p>
+
+                            <ul class="modality-list">
+                                <li><strong>Formato:</strong> videochamada individual em tempo real</li>
+                                <li><strong>Dinâmica:</strong> lousa digital e resolução compartilhada em tela</li>
+                                <li><strong>Vantagem:</strong> facilidade para encaixar entre atividades escolares</li>
+                                <li><strong>O que precisa:</strong> conexão estável e computador ou tablet</li>
+                            </ul>
                         </div>
 
-                        <ul class="feature-list">
-                            <li><strong>Onde acontece:</strong> videochamada individual ao vivo</li>
-                            <li><strong>Recursos:</strong> tela compartilhada e resolução passo a passo</li>
-                            <li><strong>Diferencial:</strong> maior facilidade para encaixar na rotina escolar</li>
-                            <li><strong>Requisito:</strong> internet estável e computador ou tablet</li>
-                        </ul>
-
                         <button type="button" class="btn btn-outline select-modality-btn" data-modality="Online (R$ 50/h)">
-                            Escolher Online para solicitar
+                            Selecionar Online na solicitação
                         </button>
                     </article>
 
-                    <!-- Presencial -->
-                    <article class="modality-card modality-featured reveal">
-                        <div class="modality-top">
-                            <span class="pill pill-presencial">Modalidade Presencial</span>
-                            <h3>Aula no Espaço Aprender</h3>
-                            <div class="price-tag">
-                                <span class="currency">R$</span>
-                                <span class="amount">65</span>
-                                <span class="unit">/ hora</span>
+                    <!-- Presencial (Verde Quadro-Negro) -->
+                    <article class="modality-card modality-presencial reveal">
+                        <div>
+                            <div class="modality-meta">
+                                <span class="modality-pill pill-chalk">Modalidade Presencial</span>
+                                <span class="modality-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 21C12 21 18.5 15.2 18.5 10C18.5 6.41 15.59 3.5 12 3.5C8.41 3.5 5.5 6.41 5.5 10C5.5 15.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.7"/>
+                                        <circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7"/>
+                                    </svg>
+                                </span>
                             </div>
-                            <p class="modality-desc">
-                                Ideal para estudantes que rendem melhor com acompanhamento presencial próximo em um ambiente calmo e sem distrações.
+
+                            <h3>Aula no Espaço Aprender</h3>
+
+                            <div class="price-display">
+                                <span class="price-currency">R$</span>
+                                <span class="price-value">65</span>
+                                <span class="price-unit">/ hora</span>
+                            </div>
+
+                            <p class="modality-summary">
+                                Indicada para estudantes que aproveitam melhor o contato presencial próximo em um local silencioso e preparado exclusivamente para o estudo.
                             </p>
+
+                            <div class="address-box">
+                                <span class="mono-label">LOCAL PRESENCIAL</span>
+                                <strong>Espaço Aprender — Rua do Ipê, 45</strong>
+                            </div>
+
+                            <ul class="modality-list">
+                                <li><strong>Formato:</strong> atendimento face a face no Espaço Aprender</li>
+                                <li><strong>Dinâmica:</strong> acompanhamento direto no caderno e livro didático</li>
+                                <li><strong>Vantagem:</strong> ambiente tranquilo, acolhedor e livre de distrações</li>
+                                <li><strong>Indicação:</strong> estudantes que precisam de foco acompanhado de perto</li>
+                            </ul>
                         </div>
 
-                        <div class="address-callout">
-                            <strong>Local de atendimento presencial:</strong>
-                            <span>Espaço Aprender — Rua do Ipê, 45</span>
-                        </div>
-
-                        <ul class="feature-list">
-                            <li><strong>Onde acontece:</strong> Espaço Aprender (Rua do Ipê, 45)</li>
-                            <li><strong>Recursos:</strong> acompanhamento direto no caderno e material escolar</li>
-                            <li><strong>Diferencial:</strong> ambiente silencioso, organizado e acolhedor</li>
-                            <li><strong>Indicação:</strong> foco ampliado e interação face a face</li>
-                        </ul>
-
-                        <button type="button" class="btn btn-primary select-modality-btn" data-modality="Presencial no Espaço Aprender (R$ 65/h)">
-                            Escolher Presencial para solicitar
+                        <button type="button" class="btn btn-terracotta select-modality-btn" data-modality="Presencial no Espaço Aprender (R$ 65/h)">
+                            Selecionar Presencial na solicitação
                         </button>
                     </article>
                 </div>
 
-                <!-- Tabela comparativa rápida -->
-                <div class="comparison-wrapper reveal">
-                    <h3 class="comparison-title">Comparativo rápido das modalidades</h3>
+                <!-- Tabela Comparativa Editorial -->
+                <div class="comparison-block reveal">
+                    <div class="comparison-header">
+                        <span class="mono-label">QUADRO COMPARATIVO</span>
+                        <h3>Resumo lado a lado</h3>
+                    </div>
                     <div class="table-scroll">
                         <table class="comparison-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Critério</th>
-                                    <th scope="col">Aula Online</th>
-                                    <th scope="col">Aula Presencial</th>
+                                    <th scope="col">Online</th>
+                                    <th scope="col">Presencial</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <th scope="row">Valor por hora/aula</th>
-                                    <td>R$ 50/h</td>
-                                    <td>R$ 65/h</td>
+                                    <td class="mono-cell">R$ 50/h</td>
+                                    <td class="mono-cell">R$ 65/h</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Local</th>
-                                    <td>De casa, por videochamada</td>
+                                    <th scope="row">Local da aula</th>
+                                    <td>Remoto (videochamada individual)</td>
                                     <td>Espaço Aprender, Rua do Ipê, 45</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Deslocamento</th>
                                     <td>Não exige deslocamento</td>
-                                    <td>Exige ida ao local combinado</td>
+                                    <td>Comparecimento ao endereço combinado</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Disciplinas e público</th>
@@ -296,93 +387,118 @@
             </div>
         </section>
 
-        <!-- Disponibilidade e Política de Contato -->
+        <!-- 03 · Disponibilidade e Regras -->
         <section id="disponibilidade" class="section">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Horários e organização</span>
-                    <h2>Disponibilidade e regras de solicitação</h2>
-                    <p>Trabalhamos de forma transparente para que a família saiba exatamente como combinar o melhor horário.</p>
-                </div>
+                <header class="section-head reveal">
+                    <span class="section-index">03 / Disponibilidade</span>
+                    <div class="section-head-grid">
+                        <h2>Horários de atendimento e confirmação prévia</h2>
+                        <p>
+                            Para evitar conflitos de agenda, os horários são sempre organizados diretamente com a família antes do início das aulas.
+                        </p>
+                    </div>
+                </header>
 
-                <div class="notice-grid reveal">
-                    <div class="notice-card notice-schedule">
-                        <div class="notice-icon" aria-hidden="true">🗓️</div>
+                <div class="notice-strip reveal">
+                    <div class="notice-cell">
+                        <span class="notice-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
                         <div>
-                            <h3>Faixa de atendimento</h3>
-                            <p><strong>Segunda a sexta-feira, das 14h às 20h</strong>, sempre mediante combinação prévia com a professora Marina Costa.</p>
+                            <span class="mono-label">FAIXA DE HORÁRIOS</span>
+                            <h3>Segunda a sexta, das 14h às 20h</h3>
+                            <p>Os dias e horários exatos dentro dessa janela são definidos mediante combinação com a professora Marina Costa.</p>
                         </div>
                     </div>
 
-                    <div class="notice-card notice-warning">
-                        <div class="notice-icon" aria-hidden="true">ℹ️</div>
+                    <div class="notice-cell notice-cell-accent">
+                        <span class="notice-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M12 8.2V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="12" cy="15.8" r="1" fill="currentColor"/>
+                            </svg>
+                        </span>
                         <div>
-                            <h3>Importante: sem agendamento automático</h3>
-                            <p><strong>Este site não realiza agendamentos.</strong> A disponibilidade real de dias e horários deve ser confirmada diretamente por contato antes da primeira aula.</p>
+                            <span class="mono-label">REGRA IMPORTANTE</span>
+                            <h3>Sem agendamento automático no site</h3>
+                            <p>Este site tem caráter informativo e <strong>não realiza agendamentos</strong>. A disponibilidade deve ser sempre confirmada por contato prévio.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="steps-grid">
-                    <article class="step-item reveal">
-                        <span class="step-badge">01</span>
-                        <h3>Verifique o perfil</h3>
-                        <p>Confirme se o estudante está no Ensino Fundamental II ou Médio e precisa de apoio em Matemática ou Física.</p>
-                    </article>
-
-                    <article class="step-item reveal">
-                        <span class="step-badge">02</span>
-                        <h3>Envie sua solicitação</h3>
-                        <p>Escreva para <strong>aulas@aprendermais.example</strong> informando série, disciplina, modalidade preferida e sugestão de horário entre 14h e 20h.</p>
-                    </article>
-
-                    <article class="step-item reveal">
-                        <span class="step-badge">03</span>
-                        <h3>Aguarde a confirmação</h3>
-                        <p>A professora responderá informando os horários livres na semana para combinar o início das aulas.</p>
-                    </article>
-                </div>
+                <ol class="steps-row">
+                    <li class="step-card reveal">
+                        <span class="step-num">01</span>
+                        <h3>Identifique a necessidade</h3>
+                        <p>Confirme se o estudante cursa o Ensino Fundamental II ou Ensino Médio e precisa de apoio em Matemática ou Física.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-num">02</span>
+                        <h3>Envie os dados por e-mail</h3>
+                        <p>Escreva informando a etapa escolar, a disciplina, a modalidade desejada (online ou presencial) e a preferência entre 14h e 20h.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <span class="step-num">03</span>
+                        <h3>Confirme o horário</h3>
+                        <p>A professora Marina retornará informando os horários livres na semana para combinar os detalhes da primeira aula.</p>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Como Solicitar / Montador de Mensagem -->
-        <section id="solicitar" class="section section-contact">
+        <!-- 04 · Solicitação e Contato Demonstrativo -->
+        <section id="solicitar" class="section section-chalk">
             <div class="container">
-                <div class="contact-layout">
-                    <div class="contact-info reveal">
-                        <span class="section-tag tag-light">Contato demonstrativo</span>
-                        <h2>Como solicitar uma aula particular</h2>
-                        <p>
-                            Para facilitar o primeiro contato, utilize o montador ao lado para estruturar sua mensagem com os dados principais do estudante, ou envie um e-mail diretamente para o endereço demonstrativo abaixo.
+                <div class="contact-grid">
+                    <div class="contact-copy reveal">
+                        <span class="section-index index-light">04 / Como Solicitar</span>
+                        <h2>Combine o melhor horário diretamente por contato</h2>
+                        <p class="contact-lead">
+                            Envie uma mensagem para o endereço demonstrativo abaixo ou utilize o montador de rascunho ao lado para já organizar as informações essenciais do estudante.
                         </p>
 
-                        <div class="email-card">
-                            <span class="email-label">E-mail para contato e consulta de horários</span>
-                            <div class="email-row">
-                                <a href="mailto:aulas@aprendermais.example" class="email-address">aulas@aprendermais.example</a>
-                                <button type="button" class="btn-copy" id="copyEmailBtn">Copiar e-mail</button>
+                        <div class="email-panel">
+                            <span class="mono-label label-light">E-MAIL DEMONSTRATIVO</span>
+                            <div class="email-line">
+                                <a href="mailto:aulas@aprendermais.example" class="email-link">aulas@aprendermais.example</a>
+                                <button type="button" class="btn-copy" id="copyEmailBtn">Copiar</button>
                             </div>
-                            <p class="demo-disclaimer">
-                                Atenção: endereços terminados em <code>.example</code> são exclusivamente demonstrativos e não recebem mensagens reais.
+                            <p class="demo-note">
+                                Endereços terminados em <code>.example</code> são demonstrativos e não recebem mensagens reais.
                             </p>
                         </div>
 
-                        <div class="contact-meta">
-                            <p><strong>Professora:</strong> Marina Costa</p>
-                            <p><strong>Atendimento presencial:</strong> Espaço Aprender, Rua do Ipê, 45</p>
-                            <p><strong>Disponibilidade:</strong> Segunda a sexta, 14h às 20h (a confirmar por contato)</p>
-                        </div>
+                        <dl class="contact-details">
+                            <div>
+                                <dt>Professora</dt>
+                                <dd>Marina Costa</dd>
+                            </div>
+                            <div>
+                                <dt>Local presencial</dt>
+                                <dd>Espaço Aprender, Rua do Ipê, 45</dd>
+                            </div>
+                            <div>
+                                <dt>Disponibilidade</dt>
+                                <dd>Seg a Sex, 14h às 20h (confirmar por contato)</dd>
+                            </div>
+                        </dl>
                     </div>
 
-                    <div class="message-builder reveal">
-                        <h3>Montar mensagem de solicitação</h3>
-                        <p class="builder-note">
-                            Esta ferramenta apenas prepara o texto do seu e-mail. <strong>Nenhum agendamento é registrado pelo site.</strong>
-                        </p>
+                    <div class="composer-sheet reveal">
+                        <div class="composer-head">
+                            <span class="mono-label">RASCUNHO DE SOLICITAÇÃO</span>
+                            <h3>Prepare sua mensagem de contato</h3>
+                            <p>Esta ferramenta apenas monta o texto do e-mail. <strong>Nenhuma reserva é registrada pelo site.</strong></p>
+                        </div>
 
                         <form id="messageForm" novalidate>
-                            <div class="form-row">
-                                <div class="form-group">
+                            <div class="form-grid-2">
+                                <div class="field">
                                     <label for="msgEtapa">Etapa escolar</label>
                                     <select id="msgEtapa">
                                         <option value="Ensino Fundamental II">Ensino Fundamental II</option>
@@ -390,7 +506,7 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="field">
                                     <label for="msgDisciplina">Disciplina</label>
                                     <select id="msgDisciplina">
                                         <option value="Matemática">Matemática</option>
@@ -400,35 +516,35 @@
                                 </div>
                             </div>
 
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="msgModalidade">Modalidade de interesse</label>
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label for="msgModalidade">Modalidade</label>
                                     <select id="msgModalidade">
                                         <option value="Online (R$ 50/h)">Online (R$ 50/h)</option>
                                         <option value="Presencial no Espaço Aprender (R$ 65/h)">Presencial — Espaço Aprender (R$ 65/h)</option>
                                     </select>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="field">
                                     <label for="msgTurno">Preferência (Seg a Sex)</label>
                                     <select id="msgTurno">
                                         <option value="entre 14h e 17h">Tarde (14h às 17h)</option>
-                                        <option value="entre 17h e 20h">Fim de tarde / início da noite (17h às 20h)</option>
-                                        <option value="qualquer horário entre 14h e 20h">Flexível (14h às 20h)</option>
+                                        <option value="entre 17h e 20h">Fim de tarde (17h às 20h)</option>
+                                        <option value="em qualquer horário entre 14h e 20h">Flexível (14h às 20h)</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="preview-box">
-                                <label for="messagePreview">Prévia da mensagem para enviar por e-mail:</label>
+                            <div class="field preview-field">
+                                <label for="messagePreview">Texto pronto para enviar:</label>
                                 <textarea id="messagePreview" rows="5" readonly></textarea>
                             </div>
 
-                            <div class="builder-actions">
+                            <div class="composer-actions">
                                 <a id="mailtoLink" href="mailto:aulas@aprendermais.example" class="btn btn-primary">
-                                    Abrir no aplicativo de e-mail
+                                    Abrir no e-mail
                                 </a>
-                                <button type="button" class="btn btn-outline-dark" id="copyMessageBtn">
+                                <button type="button" class="btn btn-outline" id="copyMessageBtn">
                                     Copiar texto
                                 </button>
                             </div>
@@ -438,52 +554,55 @@
             </div>
         </section>
 
-        <!-- Perguntas Frequentes -->
+        <!-- 05 · Dúvidas Frequentes -->
         <section id="duvidas" class="section">
-            <div class="container faq-container">
-                <div class="section-header reveal">
-                    <span class="section-tag">Perguntas frequentes</span>
-                    <h2>Dúvidas comuns das famílias</h2>
-                </div>
+            <div class="container faq-wrap">
+                <header class="section-head reveal">
+                    <span class="section-index">05 / Perguntas Frequentes</span>
+                    <div class="section-head-grid">
+                        <h2>Dúvidas comuns antes da primeira aula</h2>
+                        <p>Respostas diretas sobre formato, valores, público atendido e confirmação de horários.</p>
+                    </div>
+                </header>
 
                 <div class="faq-list reveal">
                     <div class="faq-item">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Posso agendar o dia e o horário diretamente pelo site?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>O site permite agendar dia e horário diretamente?</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-answer" hidden>
-                            <p>Não. O site tem caráter informativo e não realiza agendamentos automáticos. Para combinar uma aula, é necessário entrar em contato pelo e-mail demonstrativo e confirmar a disponibilidade com a professora Marina Costa.</p>
+                        <div class="faq-content" hidden>
+                            <p>Não. O site não realiza agendamentos automáticos. Toda solicitação deve ser feita por contato prévio para que a professora Marina Costa confirme a disponibilidade real na semana.</p>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Qual é a diferença de valor entre a aula online e a presencial?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Qual é a diferença entre as modalidades online e presencial?</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-answer" hidden>
-                            <p>A aula na modalidade online custa R$ 50/h, enquanto a aula presencial custa R$ 65/h e acontece no Espaço Aprender, localizado na Rua do Ipê, 45.</p>
+                        <div class="faq-content" hidden>
+                            <p>A aula online custa R$ 50/h e acontece por videochamada individual, sem deslocamento. A aula presencial custa R$ 65/h e é realizada no Espaço Aprender, na Rua do Ipê, 45, com acompanhamento direto ao lado do estudante.</p>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>A professora atende crianças do Fundamental I ou universitários?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Quais séries e matérias a professora atende?</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-answer" hidden>
-                            <p>No momento, o atendimento é dedicado exclusivamente a estudantes do Ensino Fundamental II (6º ao 9º ano) e do Ensino Médio, nas disciplinas de Matemática e Física.</p>
+                        <div class="faq-content" hidden>
+                            <p>O atendimento é exclusivo para estudantes do Ensino Fundamental II (6º ao 9º ano) e do Ensino Médio, nas disciplinas de Matemática e Física.</p>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Quais são os dias e horários disponíveis?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                        <button type="button" class="faq-trigger" aria-expanded="false">
+                            <span>Em quais dias e horários as aulas podem acontecer?</span>
+                            <span class="faq-plus" aria-hidden="true">+</span>
                         </button>
-                        <div class="faq-answer" hidden>
-                            <p>O atendimento ocorre de segunda a sexta-feira, das 14h às 20h, sempre mediante combinação e confirmação prévia de horário por contato.</p>
+                        <div class="faq-content" hidden>
+                            <p>A disponibilidade é de segunda a sexta-feira, das 14h às 20h, sempre mediante combinação prévia por contato.</p>
                         </div>
                     </div>
                 </div>
@@ -494,22 +613,23 @@
     <!-- Rodapé -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div class="footer-brand">
-                <strong>Aprender Mais: Aulas Particulares</strong>
-                <p>Professora Marina Costa — Matemática e Física (Ensino Fundamental II e Médio)</p>
+            <div class="footer-col">
+                <strong class="footer-title">Aprender Mais: Aulas Particulares</strong>
+                <p>Professora Marina Costa · Matemática e Física (Fundamental II e Médio)</p>
                 <p>Espaço Aprender, Rua do Ipê, 45 · Contato demonstrativo: aulas@aprendermais.example</p>
             </div>
-
-            <div class="footer-divider" aria-hidden="true"></div>
-
-            <p class="academic-notice">Projeto acadêmico - empresa e informações fictícias.</p>
+            <div class="footer-legal">
+                <p class="academic-disclaimer">Projeto acadêmico - empresa e informações fictícias.</p>
+            </div>
         </div>
     </footer>
 
-    <!-- Botão Voltar ao Topo -->
-    <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>↑</button>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M9 14V4M9 4L4.5 8.5M9 4L13.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
 
-    <!-- Notificação Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="./script.js" defer></script>

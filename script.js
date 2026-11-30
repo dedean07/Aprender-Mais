@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.nav-link');
 
     function closeMenu() {
+        if (!mainNav || !menuToggle) return;
         mainNav.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
@@ -24,9 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         });
 
-        navLinks.forEach((link) => {
-            link.addEventListener('click', closeMenu);
-        });
+        navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
@@ -43,6 +42,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkDisciplina = document.getElementById('checkDisciplina');
     const checkerResult = document.getElementById('checkerResult');
 
+    const msgEtapa = document.getElementById('msgEtapa');
+    const msgDisciplina = document.getElementById('msgDisciplina');
+    const msgModalidade = document.getElementById('msgModalidade');
+    const msgTurno = document.getElementById('msgTurno');
+    const messagePreview = document.getElementById('messagePreview');
+    const mailtoLink = document.getElementById('mailtoLink');
+
+    function updateMessagePreview() {
+        if (!messagePreview || !mailtoLink) return;
+
+        const etapa = msgEtapa.value;
+        const disciplina = msgDisciplina.value;
+        const modalidade = msgModalidade.value;
+        const turno = msgTurno.value;
+
+        const text = [
+            'Olá, professora Marina Costa!',
+            `Gostaria de consultar sua disponibilidade para aulas particulares de ${disciplina} (${etapa}).`,
+            `Tenho interesse na modalidade ${modalidade}, de preferência de segunda a sexta, ${turno}.`,
+            'Aguardo seu retorno para confirmarmos os horários livres. Obrigado(a)!'
+        ].join('\n');
+
+        messagePreview.value = text;
+
+        const subject = encodeURIComponent(`Solicitação de Aula Particular — ${disciplina}`);
+        const body = encodeURIComponent(text);
+        mailtoLink.href = `mailto:${DEMO_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
     if (compatibilityForm && checkerResult) {
         compatibilityForm.addEventListener('submit', (event) => {
             event.preventDefault();
@@ -54,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 checkerResult.hidden = false;
                 checkerResult.className = 'checker-result is-nomatch';
                 checkerResult.innerHTML =
-                    '<strong>Selecione as duas opções acima</strong> para verificar se o atendimento corresponde ao perfil do estudante.';
+                    '<strong>Selecione a etapa escolar e a disciplina</strong> para verificar se a professora atende ao perfil do estudante.';
                 return;
             }
 
@@ -76,81 +104,42 @@ document.addEventListener('DOMContentLoaded', () => {
                             ? 'Física'
                             : 'Matemática e Física';
 
-                // Sincroniza automaticamente com o montador de mensagem
-                syncBuilderFromChecker(labelNivel, labelDisciplina);
+                if (msgEtapa) msgEtapa.value = labelNivel;
+                if (msgDisciplina) msgDisciplina.value = labelDisciplina;
+                updateMessagePreview();
 
                 checkerResult.className = 'checker-result is-match';
                 checkerResult.innerHTML = `
-                    <strong>Ótima notícia: a professora Marina Costa atende a esse perfil!</strong><br>
-                    Oferecemos apoio em <strong>${labelDisciplina}</strong> para o <strong>${labelNivel}</strong>, nas modalidades Online (R$ 50/h) ou Presencial (R$ 65/h).
-                    <a href="#solicitar">Ir para o contato e consultar disponibilidade →</a>
+                    <strong>Perfil atendido pela professora Marina Costa.</strong><br>
+                    Há aulas individuais de <strong>${labelDisciplina}</strong> para o <strong>${labelNivel}</strong>, nas modalidades Online (R$ 50/h) ou Presencial no Espaço Aprender (R$ 65/h).<br>
+                    <a href="#solicitar">Ir para a solicitação e consultar horários →</a>
                 `;
             } else {
                 const motivos = [];
                 if (!nivelAtendido) {
-                    motivos.push('o atendimento atual é voltado apenas para Ensino Fundamental II e Ensino Médio');
+                    motivos.push('o atendimento atual é exclusivo para Ensino Fundamental II e Ensino Médio');
                 }
                 if (!disciplinaAtendida) {
-                    motivos.push('as aulas abrangem exclusivamente Matemática e Física');
+                    motivos.push('as aulas contemplam apenas Matemática e Física');
                 }
 
                 checkerResult.className = 'checker-result is-nomatch';
                 checkerResult.innerHTML = `
-                    <strong>No momento, este perfil está fora do escopo atendido.</strong><br>
-                    Motivo: ${motivos.join(' e ')}. Caso queira tirar alguma dúvida, você pode consultar o contato demonstrativo abaixo.
+                    <strong>Este perfil está fora do atendimento atual.</strong><br>
+                    Observação: ${motivos.join(' e ')}.
                 `;
             }
         });
     }
 
     /* ----------------------------------------------------------------------
-       3. Montador de Mensagem de Contato (sem agendamento automático)
+       3. Montador de Mensagem e Seleção de Modalidade
        ---------------------------------------------------------------------- */
-    const msgEtapa = document.getElementById('msgEtapa');
-    const msgDisciplina = document.getElementById('msgDisciplina');
-    const msgModalidade = document.getElementById('msgModalidade');
-    const msgTurno = document.getElementById('msgTurno');
-    const messagePreview = document.getElementById('messagePreview');
-    const mailtoLink = document.getElementById('mailtoLink');
-    const copyMessageBtn = document.getElementById('copyMessageBtn');
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const selectModalityBtns = document.querySelectorAll('.select-modality-btn');
-
-    function syncBuilderFromChecker(etapaLabel, disciplinaLabel) {
-        if (msgEtapa) msgEtapa.value = etapaLabel;
-        if (msgDisciplina) msgDisciplina.value = disciplinaLabel;
-        updateMessagePreview();
-    }
-
-    function updateMessagePreview() {
-        if (!messagePreview || !mailtoLink) return;
-
-        const etapa = msgEtapa.value;
-        const disciplina = msgDisciplina.value;
-        const modalidade = msgModalidade.value;
-        const turno = msgTurno.value;
-
-        const text = [
-            'Olá, professora Marina Costa!',
-            `Gostaria de consultar sua disponibilidade para aulas particulares de ${disciplina} (${etapa}).`,
-            `Tenho interesse na modalidade ${modalidade}, de preferência de segunda a sexta, ${turno}.`,
-            'Aguardo seu retorno para confirmarmos os horários disponíveis. Obrigado(a)!'
-        ].join('\n');
-
-        messagePreview.value = text;
-
-        const subject = encodeURIComponent(`Solicitação de Aula Particular - ${disciplina}`);
-        const body = encodeURIComponent(text);
-        mailtoLink.href = `mailto:${DEMO_EMAIL}?subject=${subject}&body=${body}`;
-    }
-
     [msgEtapa, msgDisciplina, msgModalidade, msgTurno].forEach((field) => {
-        if (field) {
-            field.addEventListener('change', updateMessagePreview);
-        }
+        if (field) field.addEventListener('change', updateMessagePreview);
     });
 
-    selectModalityBtns.forEach((button) => {
+    document.querySelectorAll('.select-modality-btn').forEach((button) => {
         button.addEventListener('click', () => {
             const chosen = button.getAttribute('data-modality');
             if (msgModalidade && chosen) {
@@ -164,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMessagePreview();
 
     /* ----------------------------------------------------------------------
-       4. Copiar texto / e-mail com notificação Toast
+       4. Copiar texto / e-mail com Toast
        ---------------------------------------------------------------------- */
     const toast = document.getElementById('toast');
     let toastTimer = null;
@@ -173,11 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!toast) return;
         toast.textContent = message;
         toast.hidden = false;
-
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
             toast.hidden = true;
-        }, 3000);
+        }, 2800);
     }
 
     async function copyToClipboard(text, successMsg) {
@@ -185,85 +173,77 @@ document.addEventListener('DOMContentLoaded', () => {
             await navigator.clipboard.writeText(text);
             showToast(successMsg);
         } catch {
-            // Fallback simples caso o navegador bloqueie clipboard em contexto sem HTTPS
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
             document.execCommand('copy');
-            document.body.removeChild(tempInput);
+            document.body.removeChild(temp);
             showToast(successMsg);
         }
     }
 
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyMessageBtn = document.getElementById('copyMessageBtn');
+
     if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', () => {
-            copyToClipboard(DEMO_EMAIL, 'E-mail demonstrativo copiado!');
+            copyToClipboard(DEMO_EMAIL, 'E-mail demonstrativo copiado.');
         });
     }
 
     if (copyMessageBtn && messagePreview) {
         copyMessageBtn.addEventListener('click', () => {
-            copyToClipboard(messagePreview.value, 'Mensagem pronta copiada!');
+            copyToClipboard(messagePreview.value, 'Rascunho da mensagem copiado.');
         });
     }
 
     /* ----------------------------------------------------------------------
-       5. Acordeão de Perguntas Frequentes (FAQ)
+       5. Acordeão de Dúvidas Frequentes
        ---------------------------------------------------------------------- */
-    const faqQuestions = document.querySelectorAll('.faq-question');
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
 
-    faqQuestions.forEach((button) => {
-        button.addEventListener('click', () => {
-            const isExpanded = button.getAttribute('aria-expanded') === 'true';
-            const answer = button.nextElementSibling;
+    faqTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const expanded = trigger.getAttribute('aria-expanded') === 'true';
+            const content = trigger.nextElementSibling;
 
-            // Fecha os demais itens para manter o visual organizado
-            faqQuestions.forEach((otherBtn) => {
-                otherBtn.setAttribute('aria-expanded', 'false');
-                if (otherBtn.nextElementSibling) {
-                    otherBtn.nextElementSibling.hidden = true;
-                }
+            faqTriggers.forEach((other) => {
+                other.setAttribute('aria-expanded', 'false');
+                if (other.nextElementSibling) other.nextElementSibling.hidden = true;
             });
 
-            if (!isExpanded && answer) {
-                button.setAttribute('aria-expanded', 'true');
-                answer.hidden = false;
+            if (!expanded && content) {
+                trigger.setAttribute('aria-expanded', 'true');
+                content.hidden = false;
             }
         });
     });
 
     /* ----------------------------------------------------------------------
-       6. Botão "Voltar ao topo" & Destaque de navegação (Scroll Spy)
+       6. Scroll Spy & Botão Voltar ao Topo
        ---------------------------------------------------------------------- */
     const backToTopBtn = document.getElementById('backToTop');
     const sections = document.querySelectorAll('main section[id]');
 
-    function handleScroll() {
-        const scrollY = window.scrollY;
-
-        if (backToTopBtn) {
-            backToTopBtn.hidden = scrollY < 420;
-        }
+    function onScroll() {
+        const y = window.scrollY;
+        if (backToTopBtn) backToTopBtn.hidden = y < 440;
 
         sections.forEach((section) => {
-            const top = section.offsetTop - 120;
+            const top = section.offsetTop - 130;
             const bottom = top + section.offsetHeight;
             const id = section.getAttribute('id');
-            const correspondingLink = document.querySelector(`.nav-link[href="#${id}"]`);
+            const link = document.querySelector(`.nav-link[href="#${id}"]`);
 
-            if (correspondingLink && !correspondingLink.classList.contains('nav-cta')) {
-                if (scrollY >= top && scrollY < bottom) {
-                    correspondingLink.classList.add('active');
-                } else {
-                    correspondingLink.classList.remove('active');
-                }
+            if (link && !link.classList.contains('nav-cta')) {
+                link.classList.toggle('active', y >= top && y < bottom);
             }
         });
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
@@ -272,9 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       7. Animação suave de entrada dos elementos
+       7. Revelação Sutil na Rolagem
        ---------------------------------------------------------------------- */
-    const revealElements = document.querySelectorAll('.reveal');
+    const revealEls = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -286,11 +266,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             },
-            { threshold: 0.12 }
+            { threshold: 0.1 }
         );
-
-        revealElements.forEach((el) => observer.observe(el));
+        revealEls.forEach((el) => observer.observe(el));
     } else {
-        revealElements.forEach((el) => el.classList.add('is-visible'));
+        revealEls.forEach((el) => el.classList.add('is-visible'));
     }
 });
